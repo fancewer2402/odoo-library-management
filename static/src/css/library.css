@@ -1,0 +1,82 @@
+/* Library Management Styles */
+
+.o_library_book_kanban .oe_kanban_card {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.o_library_book_kanban .oe_kanban_card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.o_library_penalty_tree .decoration-success {
+    background-color: #d4edda !important;
+}
+
+.o_library_penalty_tree .decoration-danger {
+    background-color: #f8d7da !important;
+}
+
+.o_library_borrow_tree .decoration-info {
+    background-color: #d1ecf1 !important;
+}
+
+.o_library_borrow_tree .decoration-success {
+    background-color: #d4edda !important;
+}
+
+.o_library_borrow_tree .decoration-danger {
+    background-color: #f8d7da !important;
+}
+
+.o_library_reservation_tree .decoration-info {
+    background-color: #d1ecf1 !important;
+}
+
+.o_library_reservation_tree .decoration-success {
+    background-color: #d4edda !important;
+}
+
+.o_library_reservation_tree .decoration-muted {
+    background-color: #e2e3e5 !important;
+}
+
+/* Custom status badges */
+.badge-info {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.badge-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* Library dashboard styles */
+.o_library_dashboard {
+    padding: 20px;
+}
+
+.o_library_dashboard .oe_stat_box {
+    margin-bottom: 20px;
+}
+
+.o_library_dashboard .oe_stat_box .oe_stat_value {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .o_library_book_kanban .oe_kanban_card {
+        margin-bottom: 10px;
+    }
+}
+

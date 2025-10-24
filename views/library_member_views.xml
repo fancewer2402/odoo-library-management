@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Library Member Tree View -->
+        <record id="view_library_member_tree" model="ir.ui.view">
+            <field name="name">library.member.tree</field>
+            <field name="model">library.member</field>
+            <field name="arch" type="xml">
+                <tree string="Library Members">
+                    <field name="name"/>
+                    <field name="member_code"/>
+                    <field name="email"/>
+                    <field name="phone"/>
+                    <field name="borrow_count"/>
+                    <field name="active_borrow_count"/>
+                    <field name="penalty_amount"/>
+                    <field name="is_active"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Library Member Form View -->
+        <record id="view_library_member_form" model="ir.ui.view">
+            <field name="name">library.member.form</field>
+            <field name="model">library.member</field>
+            <field name="arch" type="xml">
+                <form string="Library Member">
+                    <header>
+                        <button name="action_view_borrows" string="View Borrows" type="object" class="oe_highlight"/>
+                        <button name="action_view_reservations" string="View Reservations" type="object"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_library_borrow_tree_view)d" type="action" class="oe_stat_button" icon="fa-bookmark" context="{'search_default_member_id': active_id}">
+                                <div class="oe_field oe_stat_info">
+                                    <span class="oe_stat_text">Total Borrows</span>
+                                    <span class="oe_stat_value" name="borrow_count"/>
+                                </div>
+                            </button>
+                            <button name="%(action_library_borrow_tree_view)d" type="action" class="oe_stat_button" icon="fa-book" context="{'search_default_member_id': active_id, 'search_default_state': 'borrowed'}">
+                                <div class="oe_field oe_stat_info">
+                                    <span class="oe_stat_text">Active Borrows</span>
+                                    <span class="oe_stat_value" name="active_borrow_count"/>
+                                </div>
+                            </button>
+                            <button name="%(action_library_penalty_tree_view)d" type="action" class="oe_stat_button" icon="fa-money" context="{'search_default_member_id': active_id}">
+                                <div class="oe_field oe_stat_info">
+                                    <span class="oe_stat_text">Penalties</span>
+                                    <span class="oe_stat_value" name="penalty_amount"/>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Member Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="member_code"/>
+                                <field name="email"/>
+                                <field name="phone"/>
+                                <field name="is_active"/>
+                            </group>
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="join_date"/>
+                                <field name="unpaid_penalty_amount"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="address" nolabel="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Borrows" name="borrows">
+                                <field name="borrow_ids" readonly="1">
+                                    <tree string="Borrows">
+                                        <field name="name"/>
+                                        <field name="book_id"/>
+                                        <field name="borrow_date"/>
+                                        <field name="due_date"/>
+                                        <field name="state"/>
+                                        <field name="is_overdue"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Reservations" name="reservations">
+                                <field name="reservation_ids" readonly="1">
+                                    <tree string="Reservations">
+                                        <field name="name"/>
+                                        <field name="book_id"/>
+                                        <field name="reserve_date"/>
+                                        <field name="expire_date"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Library Member Search View -->
+        <record id="view_library_member_search" model="ir.ui.view">
+            <field name="name">library.member.search</field>
+            <field name="model">library.member</field>
+            <field name="arch" type="xml">
+                <search string="Search Library Members">
+                    <field name="name"/>
+                    <field name="member_code"/>
+                    <field name="email"/>
+                    <field name="phone"/>
+                    <filter string="Active" name="active" domain="[('is_active', '=', True)]"/>
+                    <filter string="Inactive" name="inactive" domain="[('is_active', '=', False)]"/>
+                    <filter string="Has Penalties" name="has_penalties" domain="[('penalty_amount', '>', 0)]"/>
+                    <filter string="No Penalties" name="no_penalties" domain="[('penalty_amount', '=', 0)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Active Status" name="group_active" context="{'group_by': 'is_active'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Library Member Action -->
+        <record id="action_library_member" model="ir.actions.act_window">
+            <field name="name">Library Members</field>
+            <field name="res_model">library.member</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_library_member_search"/>
+            <field name="context">{}</field>
+        </record>
+    </data>
+</odoo>
+

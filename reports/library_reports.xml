@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Borrow Report Action -->
+        <record id="action_library_borrow_report" model="ir.actions.act_window">
+            <field name="name">Borrow Reports</field>
+            <field name="res_model">library.borrow</field>
+            <field name="view_mode">pivot,graph,calendar</field>
+            <field name="context">{'search_default_this_month': 1}</field>
+        </record>
+        
+        <!-- Penalty Report Action -->
+        <record id="action_library_penalty_report" model="ir.actions.act_window">
+            <field name="name">Penalty Reports</field>
+            <field name="res_model">library.penalty</field>
+            <field name="view_mode">pivot,graph</field>
+            <field name="context">{'search_default_unpaid': 1}</field>
+        </record>
+        
+        <!-- Book Report Action -->
+        <record id="action_library_book_report" model="ir.actions.act_window">
+            <field name="name">Book Reports</field>
+            <field name="res_model">library.book</field>
+            <field name="view_mode">pivot,graph</field>
+            <field name="context">{'search_default_available': 1}</field>
+        </record>
+        
+        <!-- Borrow Pivot View -->
+        <record id="view_library_borrow_pivot" model="ir.ui.view">
+            <field name="name">library.borrow.pivot</field>
+            <field name="model">library.borrow</field>
+            <field name="arch" type="xml">
+                <pivot string="Borrow Analysis">
+                    <field name="book_id" type="row"/>
+                    <field name="member_id" type="row"/>
+                    <field name="borrow_date" type="col" interval="month"/>
+                    <field name="state" type="col"/>
+                    <field name="penalty_amount" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- Borrow Graph View -->
+        <record id="view_library_borrow_graph" model="ir.ui.view">
+            <field name="name">library.borrow.graph</field>
+            <field name="model">library.borrow</field>
+            <field name="arch" type="xml">
+                <graph string="Borrow Trends" type="bar">
+                    <field name="borrow_date" type="row" interval="month"/>
+                    <field name="state" type="col"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Penalty Pivot View -->
+        <record id="view_library_penalty_pivot" model="ir.ui.view">
+            <field name="name">library.penalty.pivot</field>
+            <field name="model">library.penalty</field>
+            <field name="arch" type="xml">
+                <pivot string="Penalty Analysis">
+                    <field name="member_id" type="row"/>
+                    <field name="reason" type="col"/>
+                    <field name="paid" type="col"/>
+                    <field name="amount" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- Book Graph View -->
+        <record id="view_library_book_graph" model="ir.ui.view">
+            <field name="name">library.book.graph</field>
+            <field name="model">library.book</field>
+            <field name="arch" type="xml">
+                <graph string="Book Analysis" type="pie">
+                    <field name="category_id" type="row"/>
+                    <field name="total_qty" type="measure"/>
+                </graph>
+            </field>
+        </record>
+    </data>
+</odoo>

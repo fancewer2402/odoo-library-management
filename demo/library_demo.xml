@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Categories -->
+        <record id="demo_category_fiction" model="library.book.category">
+            <field name="name">Fiction</field>
+            <field name="code">FIC</field>
+            <field name="description">Fictional literature including novels, short stories, and poetry</field>
+        </record>
+        
+        <record id="demo_category_science" model="library.book.category">
+            <field name="name">Science</field>
+            <field name="code">SCI</field>
+            <field name="description">Scientific books covering various fields of science</field>
+        </record>
+        
+        <record id="demo_category_history" model="library.book.category">
+            <field name="name">History</field>
+            <field name="code">HIS</field>
+            <field name="description">Historical books and biographies</field>
+        </record>
+        
+        <record id="demo_category_technology" model="library.book.category">
+            <field name="name">Technology</field>
+            <field name="code">TECH</field>
+            <field name="description">Technology and computer science books</field>
+        </record>
+        
+        <record id="demo_category_education" model="library.book.category">
+            <field name="name">Education</field>
+            <field name="code">EDU</field>
+            <field name="description">Educational and academic books</field>
+        </record>
+        
+        <record id="demo_category_children" model="library.book.category">
+            <field name="name">Children's Books</field>
+            <field name="code">CHILD</field>
+            <field name="description">Books for children and young adults</field>
+        </record>
+        
+        <!-- Demo Books -->
+        <record id="demo_book_1" model="library.book">
+            <field name="name">The Great Gatsby</field>
+            <field name="code">FIC001</field>
+            <field name="category_id" ref="demo_category_fiction"/>
+            <field name="author">F. Scott Fitzgerald</field>
+            <field name="publisher">Scribner</field>
+            <field name="price">15.99</field>
+            <field name="total_qty">5</field>
+            <field name="min_stock">2</field>
+        </record>
+        
+        <record id="demo_book_2" model="library.book">
+            <field name="name">To Kill a Mockingbird</field>
+            <field name="code">FIC002</field>
+            <field name="category_id" ref="demo_category_fiction"/>
+            <field name="author">Harper Lee</field>
+            <field name="publisher">J.B. Lippincott &amp; Co.</field>
+            <field name="price">12.99</field>
+            <field name="total_qty">3</field>
+            <field name="min_stock">1</field>
+        </record>
+        
+        <record id="demo_book_3" model="library.book">
+            <field name="name">A Brief History of Time</field>
+            <field name="code">SCI001</field>
+            <field name="category_id" ref="demo_category_science"/>
+            <field name="author">Stephen Hawking</field>
+            <field name="publisher">Bantam Books</field>
+            <field name="price">18.99</field>
+            <field name="total_qty">4</field>
+            <field name="min_stock">2</field>
+        </record>
+        
+        <record id="demo_book_4" model="library.book">
+            <field name="name">Sapiens: A Brief History of Humankind</field>
+            <field name="code">HIS001</field>
+            <field name="category_id" ref="demo_category_history"/>
+            <field name="author">Yuval Noah Harari</field>
+            <field name="publisher">Harper</field>
+            <field name="price">22.99</field>
+            <field name="total_qty">6</field>
+            <field name="min_stock">2</field>
+        </record>
+        
+        <record id="demo_book_5" model="library.book">
+            <field name="name">Clean Code</field>
+            <field name="code">TECH001</field>
+            <field name="category_id" ref="demo_category_technology"/>
+            <field name="author">Robert C. Martin</field>
+            <field name="publisher">Prentice Hall</field>
+            <field name="price">45.99</field>
+            <field name="total_qty">8</field>
+            <field name="min_stock">3</field>
+        </record>
+        
+        <!-- Demo Members -->
+        <record id="demo_member_1" model="library.member">
+            <field name="name">John Smith</field>
+            <field name="member_code">MEM001</field>
+            <field name="email">john.smith@email.com</field>
+            <field name="phone">+1-555-0101</field>
+            <field name="address">123 Main Street, City, State 12345</field>
+            <field name="join_date">2024-01-15</field>
+        </record>
+        
+        <record id="demo_member_2" model="library.member">
+            <field name="name">Jane Doe</field>
+            <field name="member_code">MEM002</field>
+            <field name="email">jane.doe@email.com</field>
+            <field name="phone">+1-555-0102</field>
+            <field name="address">456 Oak Avenue, City, State 12345</field>
+            <field name="join_date">2024-02-01</field>
+        </record>
+        
+        <record id="demo_member_3" model="library.member">
+            <field name="name">Bob Johnson</field>
+            <field name="member_code">MEM003</field>
+            <field name="email">bob.johnson@email.com</field>
+            <field name="phone">+1-555-0103</field>
+            <field name="address">789 Pine Road, City, State 12345</field>
+            <field name="join_date">2024-02-15</field>
+        </record>
+        
+        <!-- Demo Borrows -->
+        <record id="demo_borrow_1" model="library.borrow">
+            <field name="book_id" ref="demo_book_1"/>
+            <field name="member_id" ref="demo_member_1"/>
+            <field name="borrow_date">2024-03-01 10:00:00</field>
+            <field name="due_date">2024-03-15</field>
+            <field name="state">borrowed</field>
+        </record>
+        
+        <record id="demo_borrow_2" model="library.borrow">
+            <field name="book_id" ref="demo_book_2"/>
+            <field name="member_id" ref="demo_member_2"/>
+            <field name="borrow_date">2024-03-05 14:30:00</field>
+            <field name="due_date">2024-03-19</field>
+            <field name="return_date">2024-03-18</field>
+            <field name="state">returned</field>
+        </record>
+        
+        <record id="demo_borrow_3" model="library.borrow">
+            <field name="book_id" ref="demo_book_3"/>
+            <field name="member_id" ref="demo_member_3"/>
+            <field name="borrow_date">2024-02-20 09:15:00</field>
+            <field name="due_date">2024-03-06</field>
+            <field name="return_date">2024-03-10</field>
+            <field name="state">returned</field>
+            <field name="penalty_amount">12000</field>
+        </record>
+        
+        <!-- Demo Reservations -->
+        <record id="demo_reservation_1" model="library.reservation">
+            <field name="book_id" ref="demo_book_4"/>
+            <field name="member_id" ref="demo_member_1"/>
+            <field name="reserve_date">2024-03-10 16:00:00</field>
+            <field name="state">active</field>
+        </record>
+        
+        <record id="demo_reservation_2" model="library.reservation">
+            <field name="book_id" ref="demo_book_5"/>
+            <field name="member_id" ref="demo_member_2"/>
+            <field name="reserve_date">2024-03-08 11:30:00</field>
+            <field name="state">consumed</field>
+        </record>
+        
+        <!-- Demo Penalties -->
+        <record id="demo_penalty_1" model="library.penalty">
+            <field name="borrow_id" ref="demo_borrow_3"/>
+            <field name="amount">12000</field>
+            <field name="reason">late_return</field>
+            <field name="paid">False</field>
+        </record>
+    </data>
+</odoo>

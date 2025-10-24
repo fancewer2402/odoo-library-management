@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Library Borrow Tree View -->
+        <record id="view_library_borrow_tree" model="ir.ui.view">
+            <field name="name">library.borrow.tree</field>
+            <field name="model">library.borrow</field>
+            <field name="arch" type="xml">
+                <tree string="Borrows" decoration-info="state == 'requested'" decoration-success="state == 'returned'" decoration-danger="is_overdue == True">
+                    <field name="name"/>
+                    <field name="book_id"/>
+                    <field name="member_id"/>
+                    <field name="borrow_date"/>
+                    <field name="due_date"/>
+                    <field name="return_date"/>
+                    <field name="state"/>
+                    <field name="is_overdue"/>
+                    <field name="penalty_amount"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Library Borrow Form View -->
+        <record id="view_library_borrow_form" model="ir.ui.view">
+            <field name="name">library.borrow.form</field>
+            <field name="model">library.borrow</field>
+            <field name="arch" type="xml">
+                <form string="Borrow">
+                    <header>
+                        <button name="action_request" string="Request" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                        <button name="action_approve" string="Approve" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'requested')]}"/>
+                        <button name="action_borrow" string="Mark as Borrowed" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'approved')]}"/>
+                        <button name="action_return" string="Return Book" type="object" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'borrowed')]}"/>
+                        <button name="action_extend" string="Extend" type="object" attrs="{'invisible': [('can_extend', '=', False)]}"/>
+                        <button name="action_cancel" string="Cancel" type="object" attrs="{'invisible': [('state', 'in', ['returned', 'cancelled'])]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,requested,approved,borrowed,returned"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="book_id"/>
+                                <field name="member_id"/>
+                                <field name="librarian_id"/>
+                            </group>
+                            <group>
+                                <field name="borrow_date"/>
+                                <field name="due_date"/>
+                                <field name="return_date"/>
+                                <field name="days_late"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="extend_count"/>
+                                <field name="max_extend"/>
+                                <field name="can_extend"/>
+                            </group>
+                            <group>
+                                <field name="damage_percent"/>
+                                <field name="penalty_amount"/>
+                                <field name="is_overdue"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Library Borrow Search View -->
+        <record id="view_library_borrow_search" model="ir.ui.view">
+            <field name="name">library.borrow.search</field>
+            <field name="model">library.borrow</field>
+            <field name="arch" type="xml">
+                <search string="Search Borrows">
+                    <field name="name"/>
+                    <field name="book_id"/>
+                    <field name="member_id"/>
+                    <field name="librarian_id"/>
+                    <separator/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Requested" name="requested" domain="[('state', '=', 'requested')]"/>
+                    <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                    <filter string="Borrowed" name="borrowed" domain="[('state', '=', 'borrowed')]"/>
+                    <filter string="Returned" name="returned" domain="[('state', '=', 'returned')]"/>
+                    <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                    <separator/>
+                    <filter string="Overdue" name="overdue" domain="[('is_overdue', '=', True)]"/>
+                    <filter string="Can Extend" name="can_extend" domain="[('can_extend', '=', True)]"/>
+                    <filter string="Has Penalty" name="has_penalty" domain="[('penalty_amount', '>', 0)]"/>
+                    <separator/>
+                    <filter string="Today" name="today" domain="[('borrow_date', '>=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))), ('borrow_date', '&lt;=', datetime.datetime.combine(context_today(), datetime.time(23,59,59)))]"/>
+                    <filter string="This Week" name="this_week" domain="[('borrow_date', '>=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d')), ('borrow_date', '&lt;=', (context_today() + datetime.timedelta(days=6-context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Book" name="group_book" context="{'group_by': 'book_id'}"/>
+                        <filter string="Member" name="group_member" context="{'group_by': 'member_id'}"/>
+                        <filter string="Librarian" name="group_librarian" context="{'group_by': 'librarian_id'}"/>
+                        <filter string="Borrow Date" name="group_borrow_date" context="{'group_by': 'borrow_date:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Library Borrow Action -->
+        <record id="action_library_borrow" model="ir.actions.act_window">
+            <field name="name">Borrows</field>
+            <field name="res_model">library.borrow</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="view_library_borrow_search"/>
+            <field name="context">{}</field>
+        </record>
+    </data>
+</odoo>
+

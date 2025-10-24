@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_library_book_category_librarian,library.book.category.librarian,model_library_book_category,group_library_librarian,1,1,1,1
+access_library_book_category_member,library.book.category.member,model_library_book_category,group_library_member,1,0,0,0
+access_library_book_librarian,library.book.librarian,model_library_book,group_library_librarian,1,1,1,1
+access_library_book_member,library.book.member,model_library_book,group_library_member,1,0,0,0
+access_library_member_librarian,library.member.librarian,model_library_member,group_library_librarian,1,1,1,1
+access_library_member_member,library.member.member,model_library_member,group_library_member,1,0,0,0
+access_library_borrow_librarian,library.borrow.librarian,model_library_borrow,group_library_librarian,1,1,1,1
+access_library_borrow_member,library.borrow.member,model_library_borrow,group_library_member,1,1,1,0
+access_library_reservation_librarian,library.reservation.librarian,model_library_reservation,group_library_librarian,1,1,1,1
+access_library_reservation_member,library.reservation.member,model_library_reservation,group_library_member,1,1,1,0
+access_library_penalty_librarian,library.penalty.librarian,model_library_penalty,group_library_librarian,1,1,1,1
+access_library_penalty_member,library.penalty.member,model_library_penalty,group_library_member,1,0,0,0
+

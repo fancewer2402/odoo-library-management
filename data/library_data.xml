@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- System Parameters -->
+        <record id="library_penalty_per_day" model="ir.config_parameter">
+            <field name="key">library.penalty_per_day</field>
+            <field name="value">3000</field>
+        </record>
+        
+        <record id="library_loan_period" model="ir.config_parameter">
+            <field name="key">library.loan_period</field>
+            <field name="value">14</field>
+        </record>
+        
+        <record id="library_extend_period" model="ir.config_parameter">
+            <field name="key">library.extend_period</field>
+            <field name="value">7</field>
+        </record>
+        
+        <!-- Sequences -->
+        <record id="seq_library_borrow" model="ir.sequence">
+            <field name="name">Library Borrow</field>
+            <field name="code">library.borrow</field>
+            <field name="prefix">BORROW/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+        
+        <record id="seq_library_reservation" model="ir.sequence">
+            <field name="name">Library Reservation</field>
+            <field name="code">library.reservation</field>
+            <field name="prefix">RES/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+        
+        <record id="seq_library_penalty" model="ir.sequence">
+            <field name="name">Library Penalty</field>
+            <field name="code">library.penalty</field>
+            <field name="prefix">PEN/%(year)s/</field>
+            <field name="padding">4</field>
+        </record>
+        
+        <record id="seq_library_member" model="ir.sequence">
+            <field name="name">Library Member</field>
+            <field name="code">library.member</field>
+            <field name="prefix">MEM/</field>
+            <field name="padding">4</field>
+        </record>
+        
+        <!-- Mail Activities -->
+        <record id="mail_activity_approve_borrow" model="mail.activity.type">
+            <field name="name">Approve Borrow Request</field>
+            <field name="category">default</field>
+            <field name="summary">New borrow request needs approval</field>
+        </record>
+        
+        <record id="mail_activity_extend_borrow" model="mail.activity.type">
+            <field name="name">Borrow Extended</field>
+            <field name="category">default</field>
+            <field name="summary">Your borrow has been extended</field>
+        </record>
+        
+        <record id="mail_activity_reservation_expired" model="mail.activity.type">
+            <field name="name">Reservation Expired</field>
+            <field name="category">default</field>
+            <field name="summary">Your reservation has expired</field>
+        </record>
+        
+        <record id="mail_activity_due_reminder" model="mail.activity.type">
+            <field name="name">Due Date Reminder</field>
+            <field name="category">default</field>
+            <field name="summary">Book due date reminder</field>
+        </record>
+        
+        <record id="mail_activity_overdue" model="mail.activity.type">
+            <field name="name">Overdue Book</field>
+            <field name="category">default</field>
+            <field name="summary">Book is overdue</field>
+        </record>
+    </data>
+</odoo>
+

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Borrow Receipt Report -->
+        <record id="action_report_borrow_receipt" model="ir.actions.report">
+            <field name="name">Borrow Receipt</field>
+            <field name="model">library.borrow</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">library_management.report_borrow_receipt</field>
+            <field name="report_file">library_management.report_borrow_receipt</field>
+            <field name="binding_model_id" ref="model_library_borrow"/>
+            <field name="binding_type">report</field>
+        </record>
+        
+        <!-- Borrow Receipt Template -->
+        <template id="report_borrow_receipt">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <div class="oe_structure"/>
+                            
+                            <div class="row">
+                                <div class="col-6">
+                                    <h3>Borrow Receipt</h3>
+                                    <p><strong>Reference:</strong> <span t-field="doc.name"/></p>
+                                    <p><strong>Date:</strong> <span t-field="doc.borrow_date" t-options="{'widget': 'datetime'}"/></p>
+                                    <p><strong>Status:</strong> <span t-field="doc.state"/></p>
+                                </div>
+                                <div class="col-6">
+                                    <h3>Member Information</h3>
+                                    <p><strong>Name:</strong> <span t-field="doc.member_id.name"/></p>
+                                    <p><strong>Member Code:</strong> <span t-field="doc.member_id.member_code"/></p>
+                                    <p><strong>Email:</strong> <span t-field="doc.member_id.email"/></p>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <h3>Book Information</h3>
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Book Title</th>
+                                                <th>Author</th>
+                                                <th>Book Code</th>
+                                                <th>Category</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><span t-field="doc.book_id.name"/></td>
+                                                <td><span t-field="doc.book_id.author"/></td>
+                                                <td><span t-field="doc.book_id.code"/></td>
+                                                <td><span t-field="doc.book_id.category_id.name"/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-6">
+                                    <h3>Borrow Details</h3>
+                                    <p><strong>Borrow Date:</strong> <span t-field="doc.borrow_date" t-options="{'widget': 'datetime'}"/></p>
+                                    <p><strong>Due Date:</strong> <span t-field="doc.due_date"/></p>
+                                    <p><strong>Extensions:</strong> <span t-field="doc.extend_count"/>/<span t-field="doc.max_extend"/></p>
+                                </div>
+                                <div class="col-6">
+                                    <h3>Penalty Information</h3>
+                                    <p><strong>Penalty Amount:</strong> <span t-field="doc.penalty_amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></p>
+                                    <p><strong>Days Late:</strong> <span t-field="doc.days_late"/></p>
+                                    <p><strong>Damage %:</strong> <span t-field="doc.damage_percent"/>%</p>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4" t-if="doc.notes">
+                                <div class="col-12">
+                                    <h3>Notes</h3>
+                                    <p t-field="doc.notes"/>
+                                </div>
+                            </div>
+                            
+                            <div class="oe_structure"/>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

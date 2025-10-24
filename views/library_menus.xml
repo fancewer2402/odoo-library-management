@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Main Library Menu -->
+        <menuitem id="menu_library_root" name="Library" sequence="10"/>
+        
+        <!-- Books Menu -->
+        <menuitem id="menu_library_books" name="Books" parent="menu_library_root" sequence="10"/>
+        <menuitem id="menu_library_books_tree" name="Books" parent="menu_library_books" action="action_library_book" sequence="10"/>
+        <menuitem id="menu_library_book_categories" name="Categories" parent="menu_library_books" action="action_library_book_category" sequence="20"/>
+        
+        <!-- Members Menu -->
+        <menuitem id="menu_library_members" name="Members" parent="menu_library_root" sequence="20"/>
+        <menuitem id="menu_library_members_tree" name="Library Members" parent="menu_library_members" action="action_library_member" sequence="10"/>
+        
+        <!-- Borrowing Menu -->
+        <menuitem id="menu_library_borrowing" name="Borrowing" parent="menu_library_root" sequence="30"/>
+        <menuitem id="menu_library_borrows" name="Borrows" parent="menu_library_borrowing" action="action_library_borrow" sequence="10"/>
+        <menuitem id="menu_library_reservations" name="Reservations" parent="menu_library_borrowing" action="action_library_reservation" sequence="20"/>
+        
+        <!-- Penalties Menu -->
+        <menuitem id="menu_library_penalties" name="Penalties" parent="menu_library_root" action="action_library_penalty" sequence="40"/>
+        
+        <!-- Reports Menu -->
+        <menuitem id="menu_library_reports" name="Reports" parent="menu_library_root" sequence="50"/>
+        <menuitem id="menu_library_reports_borrows" name="Borrow Reports" parent="menu_library_reports" action="action_library_borrow_report" sequence="10"/>
+        <menuitem id="menu_library_reports_penalties" name="Penalty Reports" parent="menu_library_reports" action="action_library_penalty_report" sequence="20"/>
+        <menuitem id="menu_library_reports_books" name="Book Reports" parent="menu_library_reports" action="action_library_book_report" sequence="30"/>
+    </data>
+</odoo>
+
